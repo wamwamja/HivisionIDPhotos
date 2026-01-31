@@ -33,15 +33,13 @@ def create_ui(
     else:
         DEFAULT_LANG = language[0]
 
-    DEFAULT_HUMAN_MATTING_MODEL = "modnet_photographic_portrait_matting"
-    DEFAULT_FACE_DETECT_MODEL = "retinaface-resnet50"
+    DEFAULT_HUMAN_MATTING_MODEL = "hivision_modnet"
+    DEFAULT_FACE_DETECT_MODEL = "mtcnn"
 
     if DEFAULT_HUMAN_MATTING_MODEL in human_matting_models:
         human_matting_models.remove(DEFAULT_HUMAN_MATTING_MODEL)
         human_matting_models.insert(0, DEFAULT_HUMAN_MATTING_MODEL)
-
-    if DEFAULT_FACE_DETECT_MODEL not in face_detect_models:
-        DEFAULT_FACE_DETECT_MODEL = "mtcnn"
+    # 若默认模型不在可选列表，保持原有顺序
 
     demo = gr.Blocks(title="HivisionIDPhotos")
 
