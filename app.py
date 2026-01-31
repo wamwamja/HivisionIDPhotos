@@ -26,7 +26,7 @@ if len(HUMAN_MATTING_MODELS_CHOICE) == 0:
         + "No existing portrait segmentation model was found, please check the files in the hivision/creator/weights directory."
     )
 
-FACE_DETECT_MODELS = ["face++ (联网Online API)", "mtcnn"]
+FACE_DETECT_MODELS = ["mtcnn","face++ (联网Online API)"]
 FACE_DETECT_MODELS_EXPAND = (
     ["retinaface-resnet50"]
     if os.path.exists(
@@ -74,6 +74,5 @@ if __name__ == "__main__":
         server_name=args.host,
         server_port=args.port,
         favicon_path=os.path.join(root_dir, "assets/hivision_logo.png"),
-        root_path=args.root_path,
-        show_api=False,
+        root_path=args.root_path
     )
